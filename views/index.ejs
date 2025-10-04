@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD Demo</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        input, button { padding: 5px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>CRUD Application Demo</h1>
+
+    <h2>Add Person</h2>
+    <form action="/add" method="POST">
+        Name: <input name="name" required>
+        Age: <input name="age" type="number">
+        Favorite Foods (comma separated): <input name="favoriteFoods">
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>People List</h2>
+    <ul>
+        <% people.forEach(person => { %>
+        <li>
+            <form action="/edit/<%= person._id %>" method="POST" style="display:inline;">
+                Name: <input name="name" value="<%= person.name %>" required>
+                Age: <input name="age" type="number" value="<%= person.age %>">
+                Favorite Foods: <input name="favoriteFoods" value="<%= person.favoriteFoods.join(', ') %>">
+                <button type="submit">Update</button>
+            </form>
+
+            <form action="/delete/<%= person._id %>" method="POST" style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </li>
+        <% }) %>
+    </ul>
+</body>
+</html>
